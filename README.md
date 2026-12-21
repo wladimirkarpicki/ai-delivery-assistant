@@ -1,5 +1,13 @@
 # AI Delivery Assistant
 
+## License
+
+This repository is source-available under the
+[Source-Available Internal Use License](LICENSE). Personal and internal,
+non-commercial development and testing use is permitted. Production use,
+commercial use, redistribution, and third-party hosting require separate
+written permission from the copyright holder.
+
 AI-powered meeting-notes analyzer for project and delivery management.
 
 The application turns meeting notes into structured project intelligence — including delivery status, risks, blockers, decisions, and action items — and maintains a persistent project memory across meetings.
