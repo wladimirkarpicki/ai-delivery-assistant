@@ -1,6 +1,6 @@
 # Backend: FastAPI stack
 fastapi==0.167.0
-uvicorn==0.54.0
+uvicorn==0.58.0
 python-multipart==0.0.34
 
 # Authentication (JWT bearer sessions, password hashing)
