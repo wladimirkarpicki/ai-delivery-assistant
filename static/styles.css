@@ -923,22 +923,39 @@ article p { margin-top: var(--space-2xs); }
 }
 .badge--admin { color: var(--brand); border-color: color-mix(in oklch, var(--brand) 40%, transparent); }
 
-/* One recipe for every control on the right of the header: Find, the theme
-   toggle, the account chip and Sign out share height, shape, surface, font
-   and spacing. The toggle is the square version of the same pane. */
-.app-header__inner { gap: var(--space-2xs); }
+/* The right side of the header is one group, in a fixed order: Find, the
+   theme toggle, a divider, then the account (who is signed in, Sign out).
+   Every control shares one height, shape, surface and font; the toggle is the
+   square version. When the group no longer fits beside the tabs it drops to a
+   second row as a whole, so nothing overlaps or gets squeezed. */
+.app-header__inner { flex-wrap: wrap; row-gap: 0; column-gap: var(--space-sm); }
+.app-header__nav { min-height: 3.5rem; }
+.app-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-left: auto;
+  padding-block: var(--space-2xs);
+}
 .app-header__account { gap: var(--space-2xs); }
+.app-header__divider {
+  width: 1px;
+  height: 1.5rem;
+  margin-inline: var(--space-3xs);
+  background-color: var(--glass-edge);
+}
 .app-header .command-trigger,
 .app-header .icon-button,
 .app-header .user-chip,
 .app-header .button--ghost {
   box-sizing: border-box;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2xs);
-  height: 2.75rem;
-  min-height: 2.75rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
   padding: 0 var(--space-xs);
   border: 0;
   border-radius: var(--radius-input);
@@ -949,8 +966,8 @@ article p { margin-top: var(--space-2xs); }
     inset 0 1px 0 var(--glass-control-rim),
     0 0 0 1px var(--glass-edge);
 }
-.app-header .icon-button { width: 2.75rem; padding: 0; }
-.app-header .icon-button svg { width: 1rem; height: 1rem; }
+.app-header .icon-button { width: 2.5rem; padding: 0; }
+.app-header .icon-button svg { width: 1.125rem; height: 1.125rem; }
 .app-header kbd { margin: 0; }
 .app-header .user-chip__name { font-weight: 500; }
 .app-header .user-chip .badge {
@@ -960,6 +977,14 @@ article p { margin-top: var(--space-2xs); }
   letter-spacing: normal;
   text-transform: none;
   color: var(--muted-foreground);
+}
+/* Phones: the brand takes its own line, and the keyboard hint goes. */
+@media (max-width: 30rem) {
+  .app-header__nav { flex-wrap: wrap; margin-right: 0; width: 100%; min-height: 0; }
+  .app-header__nav .brand { flex-basis: 100%; padding-block: var(--space-xs); }
+  .app-header__nav .nav-link { min-height: 2.75rem; }
+  .app-header__actions { width: 100%; justify-content: flex-end; }
+  .app-header kbd { display: none; }
 }
 
 /* The admin's account list: the same hairline separators as the

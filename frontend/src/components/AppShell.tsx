@@ -136,72 +136,74 @@ export default function AppShell() {
             )}
           </nav>
 
-          <button
-            className="command-trigger"
-            type="button"
-            onClick={openPalette}
-            aria-haspopup="dialog"
-            aria-controls="command-palette"
-          >
-            Find <kbd>Ctrl K</kbd>
-          </button>
-          <button
-            className="icon-button"
-            type="button"
-            onClick={() => setTheme(!dark, true)}
-            aria-label={themeLabel}
-            title={themeLabel}
-          >
-            {dark ? (
-              <svg
-                width="1.25rem"
-                height="1.25rem"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
-              </svg>
-            ) : (
-              <svg
-                width="1.25rem"
-                height="1.25rem"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-              </svg>
-            )}
-          </button>
-
-          <div className="app-header__account">
-            <span className="user-chip" title="Signed in">
-              <span className="user-chip__name">{user?.username}</span>
-              <span className={`badge badge--${user?.role ?? "user"}`}>
-                {user?.role}
-              </span>
-            </span>
-
-            <button type="button" className="button--ghost" onClick={handleSignOut}>
-              Sign out
+          <div className="app-header__actions">
+            <button
+              className="command-trigger"
+              type="button"
+              onClick={openPalette}
+              aria-haspopup="dialog"
+              aria-controls="command-palette"
+            >
+              Find <kbd>Ctrl K</kbd>
             </button>
+            <button
+              className="icon-button"
+              type="button"
+              onClick={() => setTheme(!dark, true)}
+              aria-label={themeLabel}
+              title={themeLabel}
+            >
+              {dark ? (
+                <svg
+                  width="1.25rem"
+                  height="1.25rem"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg
+                  width="1.25rem"
+                  height="1.25rem"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
+            </button>
+            <span className="app-header__divider" aria-hidden="true" />
+            <div className="app-header__account">
+              <span className="user-chip" title="Signed in">
+                <span className="user-chip__name">{user?.username}</span>
+                <span className={`badge badge--${user?.role ?? "user"}`}>
+                  {user?.role}
+                </span>
+              </span>
+
+              <button type="button" className="button--ghost" onClick={handleSignOut}>
+                Sign out
+              </button>
+            </div>
           </div>
         </div>
       </header>
