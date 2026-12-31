@@ -57,13 +57,3 @@ _DEMO_USER = {"id": _user.id, "username": _user.username, "role": _user.role}
 database.db.session.remove()
 
 app.dependency_overrides[api_auth.get_current_user] = lambda: dict(_DEMO_USER)
-
-# Tells two server instances apart while checking the preview.
-_INSTANCE = f"{os.getpid()}-{secrets.token_hex(3)}"
-
-
-@app.middleware("http")
-async def demo_instance_header(request, call_next):
-    response = await call_next(request)
-    response.headers["x-demo-instance"] = _INSTANCE
-    return response
