@@ -930,7 +930,9 @@ article p { margin-top: var(--space-2xs); }
   min-width: 12rem;
   padding: var(--space-3xs);
   border-radius: var(--radius-input);
-  background-color: var(--popover);
+  /* Opaque: the header's own backdrop filter keeps a blur from working here,
+     so the usual translucent popover would let page text show through. */
+  background: linear-gradient(var(--popover), var(--popover)), var(--background);
   color: var(--popover-foreground);
   box-shadow:
     0 0 0 1px var(--popover-edge),
