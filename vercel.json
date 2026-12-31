@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "cd frontend && npx --yes pnpm@11.7.0 install --frozen-lockfile && npx --yes pnpm@11.7.0 exec vite build && rm -rf node_modules"
+}
