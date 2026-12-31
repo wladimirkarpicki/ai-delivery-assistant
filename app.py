@@ -48,6 +48,27 @@ from scripts.seed_demo_data import DEMO_PROJECTS, seed_demo_project  # noqa: E40
 
 app = api.create_app()
 
+
+@app.middleware("http")
+async def _always_fresh_pages(request, call_next):
+    """Vercel dates every deployed file the same, so a redeployed index.html or
+    stylesheet keeps its old validators and browsers go on showing the old copy,
+    whose script bundle no longer exists: a blank page. Only the hashed files
+    under /assets/ may be cached."""
+    if request.url.path.startswith("/assets/"):
+        return await call_next(request)
+    request.scope["headers"] = [
+        (name, value)
+        for name, value in request.scope["headers"]
+        if name not in (b"if-none-match", b"if-modified-since")
+    ]
+    response = await call_next(request)
+    for name in ("etag", "last-modified"):
+        if name in response.headers:
+            del response.headers[name]
+    response.headers["cache-control"] = "no-store"
+    return response
+
 # configure_database() shares one SQLite connection between all threads, which
 # suits the tests but not parallel requests: give each session its own.
 database.engine = create_engine(
