@@ -9,6 +9,7 @@ refuses to start anywhere else.
 
 import os
 import secrets
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 if not os.environ.get("VERCEL"):
@@ -25,13 +26,24 @@ os.environ["DATABASE_URL"] = f"sqlite:///{_DB_FILE}"
 # Generated per process and never stored: nothing signs in with it.
 os.environ.setdefault("JWT_SECRET_KEY", secrets.token_hex(32))
 
-from sqlalchemy import create_engine  # noqa: E402
+from sqlalchemy import create_engine, inspect  # noqa: E402
 from sqlalchemy.pool import NullPool  # noqa: E402
 
 import api  # noqa: E402
 import api_auth  # noqa: E402
 import database  # noqa: E402
-from models import User  # noqa: E402
+from models import (  # noqa: E402
+    ActionItem,
+    Blocker,
+    Decision,
+    HistoryEvent,
+    Meeting,
+    Project,
+    ProjectState,
+    ReviewResolution,
+    Risk,
+    User,
+)
 from scripts.seed_demo_data import DEMO_PROJECTS, seed_demo_project  # noqa: E402
 
 app = api.create_app()
@@ -46,8 +58,34 @@ database.engine = create_engine(
 database._Session.configure(bind=database.engine)
 database.create_all()
 
+
+
+def _move_dates_to_now() -> None:
+    """The seed script uses fixed dates. Shift them all together so that the
+    newest meeting is two days old, which keeps the "last 30 days" figure and
+    the activity chart alive whenever the preview is opened."""
+    started = datetime.now(UTC).replace(tzinfo=None) - timedelta(minutes=10)
+    newest = max(meeting.created_at for meeting in Meeting.query.all())
+    shift = timedelta(days=(started.date() - newest.date()).days - 2)
+    models = (
+        Project, ProjectState, Meeting, Risk, ActionItem,
+        Blocker, Decision, HistoryEvent, ReviewResolution,
+    )
+    for model in models:
+        for row in model.query.all():
+            for column in inspect(model).column_attrs:
+                value = getattr(row, column.key)
+                if not isinstance(value, date):
+                    continue
+                # Leave values the database stamped just now.
+                if isinstance(value, datetime) and value.replace(tzinfo=None) >= started:
+                    continue
+                setattr(row, column.key, value + shift)
+
+
 for _spec in DEMO_PROJECTS:
     seed_demo_project(_spec)
+_move_dates_to_now()
 
 # "disabled" is not a password hash, so no password ever matches it.
 _user = User(username="demo", password_hash="disabled", role="admin")

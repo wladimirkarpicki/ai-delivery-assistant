@@ -271,13 +271,13 @@ export default function DashboardPage() {
     .filter((entry) => entry.status !== "unknown")
     .reduce((sum, entry) => sum + entry.count, 0)
 
-  const kpis: Array<{ label: string; value: number | string; note?: string }> = [
+  const kpis: Array<{ label: string; value: number | string }> = [
     { label: "Active projects", value: activeProjects },
     { label: "Open risks", value: m.totals.open_risks },
     { label: "Open actions", value: m.totals.open_actions },
     { label: "Open blockers", value: m.totals.open_blockers },
     { label: "Resolution rate", value: `${Math.round(m.resolution_rate * 100)}%` },
-    { label: "Meetings", value: m.totals.meetings_last_30d, note: "last 30 days" },
+    { label: "Meetings, 30 days", value: m.totals.meetings_last_30d },
   ]
 
   // The five charts, declared once each: the grid renders them small,
@@ -610,10 +610,7 @@ export default function DashboardPage() {
           {kpis.map((kpi) => (
             <div className="kpi" key={kpi.label}>
               <span className="kpi-label">{kpi.label}</span>
-              <span className="kpi-value">
-                {kpi.value}
-                {kpi.note ? <span className="kpi-note">{kpi.note}</span> : null}
-              </span>
+              <span className="kpi-value">{kpi.value}</span>
             </div>
           ))}
         </div>

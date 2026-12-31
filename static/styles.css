@@ -693,20 +693,9 @@ article p { margin-top: var(--space-2xs); }
   color: var(--muted-foreground);
 }
 .kpi-value {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  column-gap: var(--space-2xs);
   font: 600 var(--text-2xl)/1.1 var(--font-display);
   letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
-}
-/* A period or unit beside the number, never part of the label. */
-.kpi-note {
-  font: 500 var(--text-xs)/1.2 var(--font-body);
-  letter-spacing: normal;
-  color: var(--muted-foreground);
 }
 
 /* Panels in one row share their height: the grid stretches its
