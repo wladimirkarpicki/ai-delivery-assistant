@@ -810,8 +810,8 @@ article p { margin-top: var(--space-2xs); }
   font-variant-numeric: tabular-nums;
 }
 .donut-center__label {
-  font: 600 var(--text-xs)/1.2 var(--font-mono);
-  letter-spacing: .06em;
+  font: 600 .6875rem/1.2 var(--font-mono);
+  letter-spacing: .03em;
   text-transform: uppercase;
   color: var(--muted-foreground);
 }

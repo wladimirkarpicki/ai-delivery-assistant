@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import type { CSSProperties, ReactNode } from "react"
+import type { ComponentProps, CSSProperties, ReactNode } from "react"
 import { Link } from "react-router-dom"
 import {
   Area,
@@ -10,6 +10,7 @@ import {
   Cell,
   Pie,
   PieChart,
+  Rectangle,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -60,6 +61,18 @@ const EMPTY_METRICS: Metrics = {
 
 /** The impacts the risk-profile donut shows, worst first. */
 const IMPACT_ORDER = ["high", "medium", "low"] as const
+
+/** Both donuts share one geometry, with a hole wide enough for "open risks". */
+const DONUT_RADII = { innerRadius: "70%", outerRadius: "92%" } as const
+
+/** A stacked-bar segment that rounds its far end only when nothing is stacked
+ *  after it, so every bar finishes the same way whichever segments it has. */
+function stackSegment(later: string[], radius: [number, number, number, number]) {
+  return (props: ComponentProps<typeof Rectangle> & { payload?: Record<string, unknown> }) => {
+    const isEnd = later.every((key) => !Number(props.payload?.[key]))
+    return <Rectangle {...props} radius={isEnd ? radius : 0} />
+  }
+}
 
 function ellipsize(value: string, max = 14): string {
   return value.length > max ? `${value.slice(0, max - 1)}…` : value
@@ -290,8 +303,7 @@ export default function DashboardPage() {
                   nameKey="name"
                   cx="50%"
                   cy="50%"
-                  innerRadius="60%"
-                  outerRadius="82%"
+                  {...DONUT_RADII}
                   paddingAngle={2}
                   stroke="none"
                   isAnimationActive={false}
@@ -346,8 +358,7 @@ export default function DashboardPage() {
                   nameKey="label"
                   cx="50%"
                   cy="50%"
-                  innerRadius="60%"
-                  outerRadius="82%"
+                  {...DONUT_RADII}
                   paddingAngle={2}
                   stroke="none"
                   isAnimationActive={false}
@@ -433,6 +444,7 @@ export default function DashboardPage() {
               name="Risks"
               stackId="open"
               fill={t.kind.risks}
+              shape={stackSegment(["open_blockers", "open_actions"], [0, 4, 4, 0])}
               isAnimationActive={false}
             />
             <Bar
@@ -440,6 +452,7 @@ export default function DashboardPage() {
               name="Blockers"
               stackId="open"
               fill={t.kind.blockers}
+              shape={stackSegment(["open_actions"], [0, 4, 4, 0])}
               isAnimationActive={false}
             />
             <Bar
@@ -503,6 +516,7 @@ export default function DashboardPage() {
               stackId="owner"
               fill={t.kind.actions}
               barSize={26}
+              shape={stackSegment(["completed"], [4, 4, 0, 0])}
               isAnimationActive={false}
             />
             <Bar
