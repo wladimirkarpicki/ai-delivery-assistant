@@ -923,6 +923,45 @@ article p { margin-top: var(--space-2xs); }
 }
 .badge--admin { color: var(--brand); border-color: color-mix(in oklch, var(--brand) 40%, transparent); }
 
+/* One recipe for every control on the right of the header: Find, the theme
+   toggle, the account chip and Sign out share height, shape, surface, font
+   and spacing. The toggle is the square version of the same pane. */
+.app-header__inner { gap: var(--space-2xs); }
+.app-header__account { gap: var(--space-2xs); }
+.app-header .command-trigger,
+.app-header .icon-button,
+.app-header .user-chip,
+.app-header .button--ghost {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-input);
+  background-color: var(--glass-control);
+  color: var(--foreground);
+  font: 500 var(--text-sm)/1 var(--font-body);
+  box-shadow:
+    inset 0 1px 0 var(--glass-control-rim),
+    0 0 0 1px var(--glass-edge);
+}
+.app-header .icon-button { width: 2.75rem; padding: 0; }
+.app-header .icon-button svg { width: 1rem; height: 1rem; }
+.app-header kbd { margin: 0; }
+.app-header .user-chip__name { font-weight: 500; }
+.app-header .user-chip .badge {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--muted-foreground);
+}
+
 /* The admin's account list: the same hairline separators as the
  * project list, one row per account. */
 .user-list { list-style: none; margin: 0; padding: 0; }
