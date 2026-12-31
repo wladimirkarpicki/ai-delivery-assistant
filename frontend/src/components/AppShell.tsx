@@ -11,8 +11,8 @@ import { useAuth } from "../lib/useAuth"
  * logic, the same footer. The header keeps one hierarchy: a left nav
  * group (brand, Projects, Dashboard, admin-only Users) of quiet
  * links with the current route marked aria-current, and the working
- * controls on the right - Find, the theme toggle, and the account
- * chip with the sign-out button.
+ * controls on the right - Find, the theme toggle, and a round account
+ * button whose dropdown holds the name, the role and Sign out.
  */
 export default function AppShell() {
   const location = useLocation()
@@ -21,6 +21,30 @@ export default function AppShell() {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [paletteProjects, setPaletteProjects] = useState<ProjectSummary[] | null>(null)
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark")
+  const [accountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef<HTMLDivElement>(null)
+
+  // The account dropdown closes on a route change, on Escape and on a press
+  // anywhere outside it.
+  useEffect(() => setAccountOpen(false), [location.pathname])
+
+  useEffect(() => {
+    if (!accountOpen) return
+    const onPress = (event: PointerEvent) => {
+      if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false)
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setAccountOpen(false)
+      accountRef.current?.querySelector("button")?.focus()
+    }
+    document.addEventListener("pointerdown", onPress)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("pointerdown", onPress)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [accountOpen])
 
   function handleSignOut() {
     signOut()
@@ -138,16 +162,17 @@ export default function AppShell() {
 
           <div className="app-header__actions">
             <button
-              className="command-trigger"
+              className="header-control command-trigger"
               type="button"
               onClick={openPalette}
               aria-haspopup="dialog"
               aria-controls="command-palette"
+              title="Search projects (Ctrl K)"
             >
               Find <kbd>Ctrl K</kbd>
             </button>
             <button
-              className="icon-button"
+              className="header-control icon-button"
               type="button"
               onClick={() => setTheme(!dark, true)}
               aria-label={themeLabel}
@@ -155,8 +180,8 @@ export default function AppShell() {
             >
               {dark ? (
                 <svg
-                  width="1.25rem"
-                  height="1.25rem"
+                  width="1.125rem"
+                  height="1.125rem"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -177,8 +202,8 @@ export default function AppShell() {
                 </svg>
               ) : (
                 <svg
-                  width="1.25rem"
-                  height="1.25rem"
+                  width="1.125rem"
+                  height="1.125rem"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -191,18 +216,29 @@ export default function AppShell() {
                 </svg>
               )}
             </button>
-            <span className="app-header__divider" aria-hidden="true" />
-            <div className="app-header__account">
-              <span className="user-chip" title="Signed in">
-                <span className="user-chip__name">{user?.username}</span>
-                <span className={`badge badge--${user?.role ?? "user"}`}>
-                  {user?.role}
-                </span>
-              </span>
-
-              <button type="button" className="button--ghost" onClick={handleSignOut}>
-                Sign out
+            <div className="account" ref={accountRef}>
+              <button
+                className="header-control account__trigger"
+                type="button"
+                onClick={() => setAccountOpen((open) => !open)}
+                aria-expanded={accountOpen}
+                aria-controls="account-menu"
+                aria-label="Account"
+                title="Account"
+              >
+                {user?.username.slice(0, 1).toUpperCase()}
               </button>
+              {accountOpen && (
+                <div className="account__menu" id="account-menu">
+                  <div className="account__who">
+                    <span className="account__name">{user?.username}</span>
+                    <span className="account__role">{user?.role}</span>
+                  </div>
+                  <button type="button" className="account__item" onClick={handleSignOut}>
+                    Sign out
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
